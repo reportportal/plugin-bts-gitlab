@@ -63,6 +63,8 @@ public class GitlabExtension implements ReportPortalExtensionPoint, DisposableBe
   public static final String BINARY_DATA_PROPERTIES_FILE_ID = "binary-data.properties";
   private static final String PLUGIN_ID = "plugin-bts-gitlab";
   private static final String DOCUMENTATION_LINK_FIELD = "documentationLink";
+  private static final String NAME_FIELD = "name";
+  private static final String PLUGIN_NAME = "GitLab";
   private static final String DOCUMENTATION_LINK = "https://reportportal.io/docs/plugins/GitLab/";
   private final String resourcesDir;
   private final Supplier<RequestEntityConverter> requestEntityConverterSupplier;
@@ -124,6 +126,7 @@ public class GitlabExtension implements ReportPortalExtensionPoint, DisposableBe
     Map<String, Object> params = new HashMap<>();
     params.put(ALLOWED_COMMANDS, new ArrayList<>(pluginCommandMapping.get().keySet()));
     params.put(DOCUMENTATION_LINK_FIELD, DOCUMENTATION_LINK);
+    params.put(NAME_FIELD, PLUGIN_NAME);
     params.put(COMMON_COMMANDS, new ArrayList<>(commonCommandMapping.get().keySet()));
     return params;
   }
